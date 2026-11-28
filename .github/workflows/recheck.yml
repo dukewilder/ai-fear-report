@@ -21,6 +21,7 @@ jobs:
       - name: Recheck against the source
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

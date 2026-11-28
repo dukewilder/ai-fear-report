@@ -12,6 +12,7 @@ own definition: does the measure itself do this, or for a fear, does the text it
 told the ways the answer has turned out to be no. Fears on organizations' statements are read too. A no removes the label and is kept with its reason, so the same label
 resting on the same quote never comes back. A label the check has not reached yet stays on the site.
 """
+import os
 import concurrent.futures as cf
 import datetime as dt
 import threading
@@ -229,7 +230,9 @@ def ask(key, user, max_tokens=250):
         for attempt in range(5):
             try:
                 r = requests.post(API, timeout=120, headers={
-                    "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                    "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json",
+                **({"anthropic-workspace-id": os.environ["ANTHROPIC_WORKSPACE_ID"]}
+                   if os.environ.get("ANTHROPIC_WORKSPACE_ID") else {})},
                     json={"model": model, "max_tokens": max_tokens, "system": SYSTEM,
                           "messages": [{"role": "user", "content": user}]})
             except requests.RequestException as exc:

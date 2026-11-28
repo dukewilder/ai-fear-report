@@ -4,6 +4,7 @@ Pass one proposes labels. Pass two must back each label with a quote copied from
 text, and the quote is checked against the text in code. Only labels that survive both
 count anywhere on the site.
 """
+import os
 import concurrent.futures as cf
 import json
 import re
@@ -42,7 +43,9 @@ def call(key, system, user, max_tokens=700, model=None):
     for attempt in range(6):
         try:
             r = requests.post(API, timeout=120, headers={
-                "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"},
+                "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json",
+                **({"anthropic-workspace-id": os.environ["ANTHROPIC_WORKSPACE_ID"]}
+                   if os.environ.get("ANTHROPIC_WORKSPACE_ID") else {})},
                 json={"model": model or MODEL, "max_tokens": max_tokens, "system": system,
                       "messages": [{"role": "user", "content": user}]})
         except requests.RequestException as exc:

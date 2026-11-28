@@ -90,7 +90,9 @@ def main():
         'Reply with JSON only: {"verdict": "supported" | "not_supported" | "unclear", "reason": "one sentence", '
         '"quote": "short exact quote from SOURCE or empty"}')
     r = requests.post("https://api.anthropic.com/v1/messages", timeout=120, headers={
-        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"},
+        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json",
+        **({"anthropic-workspace-id": os.environ["ANTHROPIC_WORKSPACE_ID"]}
+           if os.environ.get("ANTHROPIC_WORKSPACE_ID") else {})},
         json={"model": MODEL, "max_tokens": 400, "messages": [{"role": "user", "content": prompt}]})
     r.raise_for_status()
     text = "".join(b.get("text", "") for b in r.json().get("content", []) if b.get("type") == "text")
