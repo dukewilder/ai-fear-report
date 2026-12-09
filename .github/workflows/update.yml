@@ -20,16 +20,22 @@ on:
         description: "Comma-separated sources for a single test pass (leave blank for all)"
         required: false
         default: ""
+      relay:
+        description: "Set by a run handing over to the next one; leave unticked"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
+  actions: write  # each run starts the next one when it ends (the relay step at the bottom)
   contents: write
   issues: write   # the Monday label review opens one issue for a person to read
 
 concurrency:
   group: update
   # A push or a manual run replaces the run in progress, so new code goes live at once.
-  # A scheduled run waits its turn instead, which is what keeps the passes continuous.
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  # A scheduled run, or the run one hands over to, waits its turn instead.
+  cancel-in-progress: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.relay) }}
 
 env:
   FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
@@ -50,8 +56,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -92,9 +98,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -118,3 +124,18 @@ jobs:
         env:
           LOOP_MINUTES: "320"
         run: bash .github/pass.sh more
+      # Waiting on the schedule left the site unpublished about 40% of the first week of December,
+      # with gaps of up to twenty hours, because GitHub starts this repo's scheduled runs when it
+      # likes. So a run that ends starts the next one itself, and the schedule is the backstop.
+      # Only after a run that lasted an hour, so a run that breaks in its first minutes cannot
+      # start another one that breaks the same way, over and over; the schedule picks that up.
+      - name: Start the next run
+        if: ${{ !cancelled() }}
+        run: |
+          ran=$(( $(date +%s) - STARTED ))
+          if [ "$ran" -lt 3600 ]; then
+            echo "::warning::this run lasted $((ran / 60)) minutes; leaving the next one to the schedule"
+            exit 0
+          fi
+          gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay=true \
+            || echo "::warning::could not start the next run; the schedule will"

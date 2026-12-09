@@ -8,6 +8,7 @@ next run and reaches back to January 2025, so the index fills itself in without 
 starting a run by hand.
 """
 import argparse
+import datetime as dt
 import importlib
 import time
 
@@ -159,6 +160,35 @@ def main():
         db.commit()
     log(f"exported: {data['index']['value']} controlled measures, {len(data['fears'])} fears, "
         f"{len(data['funders'])} funders, {len(data['feed'])} feed items in {time.time() - started:.0f}s")
+    # A source that fails is recorded and the pass goes on, which is right for one bad pass and
+    # wrong for weeks of them: every Claude call failed from 17 October to 9 December 2026 and every
+    # run finished green, so no one was told. A source that has not succeeded for longer than this
+    # ends the pass in an error, the run goes red, and GitHub sends its failure email.
+    if not args.only:
+        stale = stale_sources(db)
+        if stale:
+            annotate("error", f"{len(stale)} sources have stopped working", "; ".join(stale))
+            raise SystemExit(1)
+
+
+# Hours without a success before a source counts as stopped. The tagger runs every pass, so three
+# hours is nine failed passes in a row. The hourly collectors get six, since GDELT and the feeds
+# have bad afternoons. A daily source retries every three hours and gets a day and a half.
+STALE_HOURS = {"tag": 3, **{s: 6 for s in HOURLY}, **{s: 36 for s in DAILY}}
+
+
+def stale_sources(db):
+    out = []
+    for r in db.execute("SELECT source, last_ok, message FROM status"):
+        hours = STALE_HOURS.get(r["source"])
+        if hours is None:
+            continue
+        last = r["last_ok"]
+        age = (now() - dt.datetime.fromisoformat(last)).total_seconds() / 3600 if last else None
+        if age is None or age > hours:
+            out.append(f"{r['source']}: no success for {'ever' if age is None else f'{age:.0f} hours'} "
+                       f"({(r['message'] or '')[:160]})")
+    return out
 
 
 if __name__ == "__main__":
