@@ -599,6 +599,49 @@ def retag_ai_titles(db):
     return len(ids)
 
 
+# Bump to read again every AI measure whose own title or summary names what a fear is about and
+# which carries no label for that fear. 1: in December 2026, 856 such measures, among them bills filed
+# as "RELATING TO DEEPFAKES", the Artificial Intelligence Scam Prevention Act, and 114 of the 120
+# self-driving bills, after the tagger was told that a measure acting on a harm invokes it.
+RETAG_FEAR_GAPS = 1
+# Data centers and self-driving vehicles count whatever the text says of AI, so for them the subject
+# alone is enough to be read again; every other fear needs all of its own patterns to match.
+GAP_SUBJECTS = {
+    "power-bills": [r"data ?cent(?:er|re)"],
+    "self-driving": [r"autonomous (?:motor )?vehicle|self.driving|driverless|automated driving|"
+                     r"automated (?:motor )?vehicle|robotaxi|autonomous truck"],
+}
+
+
+def retag_fear_gaps(db):
+    """Queue, once, the AI measures that name a fear's subject but were never given that fear."""
+    key = f"retag:fear-gaps:{RETAG_FEAR_GAPS}"
+    if kv_get(db, key):
+        return 0
+    labelled = {}
+    for r in db.execute("SELECT target, value FROM tags WHERE kind = 'fear'"):
+        labelled.setdefault(r["value"], set()).add(r["target"])
+    rows = db.execute("SELECT m.id, m.title, m.summary FROM measures m JOIN tag_runs t ON t.target = m.id "
+                      "WHERE t.ai_related = 1").fetchall()
+    queued = set()
+    for fear in config("fears"):
+        patterns = [re.compile(p, re.I) for p in GAP_SUBJECTS.get(fear["slug"], fear.get("match") or [])]
+        if not patterns:
+            continue
+        have = labelled.get(fear["slug"], set())
+        for r in rows:
+            text = f"{r['title'] or ''}\n{r['summary'] or ''}"
+            if r["id"] not in have and all(p.search(text) for p in patterns):
+                queued.add(r["id"])
+    for mid in queued:
+        db.execute("UPDATE tag_runs SET text_hash = NULL WHERE target = ?", (mid,))
+    kv_set(db, key, True)
+    db.commit()
+    if queued:
+        log(f"[repair] {len(queued)} measures naming a fear's subject without its label queued to be read again")
+    return len(queued)
+
+
 def connect(path):
     pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path, timeout=60)
@@ -613,6 +656,7 @@ def connect(path):
     drop_position_controls(db)
     retag_ai_titles(db)
     retag_ai_bills(db)
+    retag_fear_gaps(db)
     retag_data_centers(db)
     retag_self_driving(db)
     retag_frontier(db)

@@ -145,7 +145,10 @@ def propose(key, fears, controls, doc, is_measure, model=None):
             "happens to be called a data center). Vehicles that drive themselves count whether or not the text says "
             "AI: autonomous vehicles, automated driving systems, robotaxis and driverless trucks, and their testing, "
             "permits, operation, insurance and liability. A fear counts only if "
-            "the text states or clearly invokes that harm. Rules a measure sets for government bodies' own use of "
+            "the text states or clearly invokes that harm, as a reason for what it does or as the thing it acts "
+            "on. A measure that bans, limits or sets conditions on the very thing a fear's definition names acts "
+            "on that fear even when it never says why, as a bill restricting facial recognition acts on AI "
+            "surveillance; a measure that only funds, promotes or studies AI in general does not. Rules a measure sets for government bodies' own use of "
             "AI, such as inventories, assessments, purchasing rules or policies for the systems agencies, schools or "
             "police use, bind the government itself, not the people who build, sell or use AI: they are not controls, "
             "and an office that only oversees them is not an agency gaining power. "
@@ -173,13 +176,16 @@ def verify(key, fears, controls, doc, proposal, model=None):
     user = (f"TEXT\n{doc}\n\nLABELS TO CHECK\n{json.dumps(labels, indent=1)}\n\n"
             'Return JSON: {"fears": {"slug": "quote or null"}, "controls": {"slug": "quote or null"}, '
             '"agencies": {"name": "quote or null"}}\nEach value must be a quote copied word for word from the Title, '
-            'the Summary or the Text of the law, between 4 and 30 words, never from the Jurisdiction or Identifier '
+            'the Summary or the Text of the law, between 4 and 30 words (or the whole title, when the title is '
+            'shorter and is the only support), never from the Jurisdiction or Identifier '
             'line. Always return the '
             'three keys as objects, never as lists. A sentence describing law already in force does not support a label, so return null when that is the only support.')
     return ask_json(key, system, user, 900, model)
 
 
-MIN_WORDS = {"fears": 4, "controls": 4, "agencies": 2}
+# A fear may rest on a three-word title, since some bills are filed under nothing more: "RELATING TO
+# DEEPFAKES" and "AUTOMATED DRIVING SYSTEMS" could carry no fear at all at four.
+MIN_WORDS = {"fears": 3, "controls": 4, "agencies": 2}
 NOT_AGENCIES = {"congress", "us congress", "u s congress", "united states congress", "senate", "house",
                 "house of representatives", "state legislature", "legislature", "general assembly",
                 "state government", "federal government", "state", "government"}

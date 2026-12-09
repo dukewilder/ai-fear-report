@@ -1777,11 +1777,54 @@ def check_loss_of_control_reread():
         db.execute("INSERT INTO checks(target, kind, value, evidence, verdict, reason, model, checked_at) "
                    "VALUES(?,'fear',?,'q',?,'r','m','t')", (target, value, verdict))
     db.commit()
-    assert check.recheck_fears(db) == 1
-    assert {r[0] for r in db.execute("SELECT target FROM tags WHERE kind='fear'")} == {"m1"}
-    assert {r[0] for r in db.execute("SELECT target FROM checks")} == {"post:1", "m2", "m3"}
-    assert check.recheck_fears(db) == 0, "asked again a second time"
+    current, check.RECHECK_FEARS = check.RECHECK_FEARS, (1, ("loss-of-control",))  # the round this was
+    try:
+        assert check.recheck_fears(db) == 1
+        assert {r[0] for r in db.execute("SELECT target FROM tags WHERE kind='fear'")} == {"m1"}
+        assert {r[0] for r in db.execute("SELECT target FROM checks")} == {"post:1", "m2", "m3"}
+        assert check.recheck_fears(db) == 0, "asked again a second time"
+    finally:
+        check.RECHECK_FEARS = current
     print("a measure acting on catastrophic risk is asked again about loss of control: ok")
+
+
+def check_acting_on_a_harm():
+    """A measure that acts on a harm invokes it, though it never says why.
+
+    In December 2026 a data center moratorium, noise rules for data centers beside homes, bills putting
+    a human safety operator in self-driving trucks, and bills regulating AI in therapy were all refused
+    their fear for not stating the harm, and 114 of 120 self-driving bills carried no fear at all. Both
+    readings are told so now, a three-word title can carry a fear, and the measures that name a fear's
+    subject without its label are read once more.
+    """
+    from pipeline import check, tag
+    from pipeline.common import retag_fear_gaps, RETAG_FEAR_GAPS
+    fears = {f["slug"]: f for f in config("fears")}
+    for slug in ("power-bills", "self-driving", "ai-therapists"):
+        m = {"jurisdiction_name": "Texas", "identifier": "HB 1", "title": "t", "summary": "s"}
+        assert check.FEAR_NOTES[slug] in check.question(m, "fear", slug, "q", {}, fears), slug
+        assert check.FEAR_NOTES[slug] in tag.fear_definition(fears[slug]), slug
+    assert slug in check.RECHECK_FEARS[1]
+    body = tag.norm("RELATING TO DEEPFAKES")
+    assert tag.agreed({"fears": {"deepfakes": "RELATING TO DEEPFAKES"}}, body, "fears") == \
+        {"deepfakes": "RELATING TO DEEPFAKES"}, "a three-word title carries no fear"
+    assert tag.agreed({"controls": {"use-restrictions": "RELATING TO DEEPFAKES"}}, body, "controls") == {}, \
+        "a control rests on three words"
+    db = connect(":memory:")
+    rows = [("a", "Data centers; noise abatement", 1, None), ("b", "AUTOMATED DRIVING SYSTEMS", 1, None),
+            ("c", "Data centers; noise abatement", 1, "power-bills"), ("d", "Data center tax credit", 0, None),
+            ("e", "Highway funding", 1, None)]
+    for mid, title, ai, fear in rows:
+        db.execute("INSERT INTO measures(id, title) VALUES(?, ?)", (mid, title))
+        db.execute("INSERT INTO tag_runs(target, text_hash, ai_related) VALUES(?, 'h', ?)", (mid, ai))
+        if fear:
+            db.execute("INSERT INTO tags(target, kind, value, evidence) VALUES(?, 'fear', ?, 'q')", (mid, fear))
+    db.execute("DELETE FROM kv WHERE key = ?", (f"retag:fear-gaps:{RETAG_FEAR_GAPS}",))
+    db.commit()
+    assert retag_fear_gaps(db) == 2
+    assert {r[0] for r in db.execute("SELECT target FROM tag_runs WHERE text_hash IS NULL")} == {"a", "b"}
+    assert retag_fear_gaps(db) == 0, "queued again a second time"
+    print("a measure acting on a harm is read as invoking it, and the ones missed are read again: ok")
 
 
 def check_every_page_asks(dist, db):
@@ -2284,6 +2327,7 @@ def main():
     check_bill_links()
     check_government_own_use()
     check_loss_of_control_reread()
+    check_acting_on_a_harm()
     check_candidates()
     check_use_restrictions()
     check_mark_geometry()

@@ -63,6 +63,9 @@ NARROWED = (1, ("control", "agency"))
 #    models, and was refused loss of control because "catastrophic risk, as defined" read as a
 #    defined term. The fear's own definition names catastrophic risk.
 RECHECK_FEARS = (1, ("loss-of-control",))
+# 2: power bills, self-driving vehicles and AI therapists, refused on measures that act on the harm
+#    without stating it (see FEAR_NOTES).
+RECHECK_FEARS = (2, ("power-bills", "self-driving", "ai-therapists"))
 
 # The heavy, rare controls first: they decide which measure leads the post, and they were the ones
 # most often wrong. Offices next, since the front page counts them.
@@ -95,6 +98,28 @@ FEAR_NOTES = {
                         "the term: catastrophic risk is part of this definition. So is a harm the measure defines "
                         "by mass casualties or a billion dollars or more in damage, whatever it calls it, such as "
                         "the \"critical harm\" of New York's RAISE Act."),
+    # Read in December 2026: a moratorium on data centers, a surcharge on their power, and noise rules
+    # for data centers beside homes were all refused for not saying in so many words that costs rise.
+    "power-bills": ("A measure that puts new limits, conditions or costs on data centers over what they do "
+                    "to the people and places around them acts on this harm, even when it never says why: a "
+                    "pause or moratorium on building them, rules on their electricity, water, noise, emissions, "
+                    "siting or land use, who pays for the power and grid they need, or disclosure or study of "
+                    "those impacts. Tax breaks, incentives or faster permitting for data centers do not act on "
+                    "it, and neither does a data program or office that happens to be called a data center."),
+    # Read in December 2026: bills requiring a human safety operator in a self-driving truck were refused
+    # because they did not say the trucks were dangerous. The requirement is the danger, acted on.
+    "self-driving": ("A measure that puts safety conditions on vehicles driven by an automated driving system "
+                     "acts on this harm, even when it never says the vehicles are dangerous: requiring a human "
+                     "driver or safety operator on board, banning them or limiting where, when or what they may "
+                     "drive, or requiring permits, testing, crash reporting, insurance or liability for them, or "
+                     "a study of their safety. A measure that only authorizes them, or removes or exempts them "
+                     "from a requirement, does not."),
+    # Read in December 2026: bills regulating AI in mental health care were refused unless the AI
+    # posed as a licensed therapist, which the definition does not require.
+    "ai-therapists": ("A measure that bans, limits or sets conditions on AI in therapy, counselling or mental "
+                      "health care acts on this harm, including mental health chatbots and a licensed "
+                      "professional's use of AI with clients, such as requiring consent or keeping the "
+                      "professional in charge of treatment."),
 }
 
 # What each control has turned out not to be, from the labels taken off by hand.
