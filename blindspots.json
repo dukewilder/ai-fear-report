@@ -1,0 +1,296 @@
+{
+ "at": "2026-12-12T06:15:31+00:00",
+ "read": 367,
+ "uncovered_measures": 312,
+ "floor": 200,
+ "uncovered": [
+  {
+   "phrase": "civil action",
+   "measures": 12,
+   "places": 6,
+   "change": 0
+  },
+  {
+   "phrase": "economic development",
+   "measures": 12,
+   "places": 6,
+   "change": 0
+  },
+  {
+   "phrase": "social media",
+   "measures": 10,
+   "places": 6,
+   "change": 0
+  },
+  {
+   "phrase": "consumer protection",
+   "measures": 9,
+   "places": 5,
+   "change": 0
+  },
+  {
+   "phrase": "critical infrastructure",
+   "measures": 8,
+   "places": 5,
+   "change": 0
+  },
+  {
+   "phrase": "risk management",
+   "measures": 6,
+   "places": 5,
+   "change": 0
+  },
+  {
+   "phrase": "pilot program",
+   "measures": 16,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "small businesses",
+   "measures": 9,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "civil penalties",
+   "measures": 6,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "disclosure requirements",
+   "measures": 6,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "publicly available",
+   "measures": 5,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "local governments",
+   "measures": 5,
+   "places": 4,
+   "change": 0
+  },
+  {
+   "phrase": "tax exemption",
+   "measures": 11,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "bring civil",
+   "measures": 8,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "best practices",
+   "measures": 7,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "national security",
+   "measures": 7,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "working group",
+   "measures": 7,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "automated decision",
+   "measures": 7,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "bring civil action",
+   "measures": 6,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "school district",
+   "measures": 6,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "development deployment",
+   "measures": 6,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "retaliating against",
+   "measures": 5,
+   "places": 3,
+   "change": 0
+  },
+  {
+   "phrase": "public safety",
+   "measures": 5,
+   "places": 3,
+   "change": 0
+  }
+ ],
+ "missed": [
+  {
+   "fear": "power-bills",
+   "measures": 14,
+   "examples": [
+    "Missouri SB 438",
+    "Congress S. 5653",
+    "Ohio SB 381",
+    "California AB 2383",
+    "Colorado HB 1246"
+   ]
+  },
+  {
+   "fear": "self-driving",
+   "measures": 13,
+   "examples": [
+    "Ohio HB 1034",
+    "Transportation Department, National Highway Traffic Safety Administration Proposed rule",
+    "Transportation Department, National Highway Traffic Safety Administration Proposed rule",
+    "Congress H.R. 8870",
+    "Transportation Department, National Highway Traffic Safety Administration Proposed rule"
+   ]
+  },
+  {
+   "fear": "copyright",
+   "measures": 7,
+   "examples": [
+    "Congress H.R. 8994",
+    "Hawaii HB 2357",
+    "Congress H.R. 6461",
+    "New York S 6955",
+    "New York A 6578"
+   ]
+  },
+  {
+   "fear": "privacy",
+   "measures": 7,
+   "examples": [
+    "California AB 2027",
+    "Oregon HB 4103",
+    "Virginia HJ 32",
+    "California SCR 82",
+    "Congress S. 1748"
+   ]
+  },
+  {
+   "fear": "surveillance",
+   "measures": 7,
+   "examples": [
+    "Congress S. 1053",
+    "Massachusetts SD 838",
+    "Massachusetts S 1053",
+    "Massachusetts H 1946",
+    "Massachusetts S 35"
+   ]
+  },
+  {
+   "fear": "ai-care-decisions",
+   "measures": 3,
+   "examples": [
+    "Oregon HB 4054",
+    "Virginia HB 669",
+    "California AB 489"
+   ]
+  },
+  {
+   "fear": "algorithmic-pricing",
+   "measures": 3,
+   "examples": [
+    "Virginia HB 1252",
+    "Virginia SB 1400",
+    "Virginia HB 1870"
+   ]
+  },
+  {
+   "fear": "ai-companions",
+   "measures": 2,
+   "examples": [
+    "California AB 1988",
+    "California SB 300"
+   ]
+  },
+  {
+   "fear": "kids-chatbots",
+   "measures": 2,
+   "examples": [
+    "California SB 867",
+    "California SB 300"
+   ]
+  },
+  {
+   "fear": "china-race",
+   "measures": 1,
+   "examples": [
+    "Congress H.R. 1122"
+   ]
+  }
+ ],
+ "sponsor_words": [
+  {
+   "word": "consumer",
+   "titles": 76,
+   "places": 25
+  },
+  {
+   "word": "government",
+   "titles": 37,
+   "places": 14
+  },
+  {
+   "word": "standards",
+   "titles": 36,
+   "places": 14
+  },
+  {
+   "word": "security",
+   "titles": 25,
+   "places": 10
+  },
+  {
+   "word": "risk",
+   "titles": 21,
+   "places": 12
+  },
+  {
+   "word": "fair",
+   "titles": 18,
+   "places": 8
+  },
+  {
+   "word": "governmental",
+   "titles": 9,
+   "places": 4
+  },
+  {
+   "word": "account",
+   "titles": 8,
+   "places": 3
+  },
+  {
+   "word": "safe",
+   "titles": 8,
+   "places": 5
+  },
+  {
+   "word": "governing",
+   "titles": 8,
+   "places": 4
+  }
+ ]
+}
