@@ -1,0 +1,114 @@
+{
+ "fedreg": {
+  "source": "fedreg",
+  "last_run": "2026-12-26T21:22:11+00:00",
+  "ok": 1,
+  "added": 0,
+  "message": "3 documents read since 2026-12-26",
+  "last_ok": "2026-12-26T21:22:11+00:00"
+ },
+ "fec": {
+  "source": "fec",
+  "last_run": "2026-12-26T06:18:04+00:00",
+  "ok": 1,
+  "added": 152,
+  "message": "Leading the Future -> LEADING THE FUTURE (C00916114); Public First -> PUBLIC FIRST (C00930503); Public First -> PUBLIC FIRST ACTION INC. (C30003586); swept the register: 4 not on the list (HUMANITY ABOVE ARTIFICIAL INTELLIGENCE PAC (C00946855); THE AI POLICY NETWORK INC AIPN PAC INC (C00904532); C3.AI INC. PAC (C00750026); MICHIGANDERS AGAINST DATA CENTERS (C00961466))",
+  "last_ok": "2026-12-26T06:18:04+00:00"
+ },
+ "wikipedia": {
+  "source": "wikipedia",
+  "last_run": "2026-12-26T06:18:09+00:00",
+  "ok": 1,
+  "added": 170,
+  "message": "ok",
+  "last_ok": "2026-12-26T06:18:09+00:00"
+ },
+ "gdelt": {
+  "source": "gdelt",
+  "last_run": "2026-12-26T21:20:39+00:00",
+  "ok": 1,
+  "added": 61,
+  "message": "61 articles and 0 volume series read for 17 fears, starting at ai-therapists; ai-therapists: rate limited by GDELT; bias: rate limited by GDELT; ai-care-decisions: rate limited by GDELT; copyright: rate limited by GDELT; surveillance: rate limited by GDELT; algorithmic-pricing: rate limited by GDELT; misinformation: rate limited by GDELT; self-driving: rate limited by GDELT; loss-of-control: rate limited by GDELT; job-loss: rate limited by GDELT; kids-chatbots: rate limited by GDELT",
+  "last_ok": "2026-12-26T21:20:39+00:00"
+ },
+ "rss": {
+  "source": "rss",
+  "last_run": "2026-12-26T21:22:06+00:00",
+  "ok": 1,
+  "added": 243,
+  "message": "35 feeds read; skipped 27 undated entries; no feed published by 8: Anthropic, xAI, Andreessen Horowitz, Leading the Future, Build American AI, Center for AI Policy, Center for a New American Security, Cato Institute; feed would not load for 2: American Enterprise Institute (HttpError), Samsung (HttpError)",
+  "last_ok": "2026-12-26T21:22:06+00:00"
+ },
+ "tag": {
+  "source": "tag",
+  "last_run": "2026-12-26T21:22:13+00:00",
+  "ok": 1,
+  "added": 0,
+  "message": "0 tagged, 0 errors, 0 still queued, 0 of 4000 today; checked 0 labels, took off 0",
+  "last_ok": "2026-12-26T21:22:13+00:00"
+ },
+ "congress": {
+  "source": "congress",
+  "last_run": "2026-12-26T06:15:01+00:00",
+  "ok": 1,
+  "added": 9,
+  "message": "9 AI-titled bills checked, and 0 more found by their summaries",
+  "last_ok": "2026-12-26T06:15:01+00:00"
+ },
+ "openstates": {
+  "source": "openstates",
+  "last_run": "2026-12-26T06:16:52+00:00",
+  "ok": 1,
+  "added": 63,
+  "message": "78 bills read in 18 requests",
+  "last_ok": "2026-12-26T06:16:52+00:00"
+ },
+ "lda": {
+  "source": "lda",
+  "last_run": "2026-12-26T06:17:28+00:00",
+  "ok": 1,
+  "added": 107,
+  "message": "752 filings read for 2026-2026",
+  "last_ok": "2026-12-26T06:17:28+00:00"
+ },
+ "news": {
+  "source": "news",
+  "last_run": "2026-12-26T21:20:55+00:00",
+  "ok": 1,
+  "added": 27,
+  "message": "25 of 405 stories matched a fear, from 16 feeds",
+  "last_ok": "2026-12-26T21:20:55+00:00"
+ },
+ "blindspots": {
+  "source": "blindspots",
+  "last_run": "2026-12-26T06:18:12+00:00",
+  "ok": 1,
+  "added": 24,
+  "message": "322 of 379 untagged measures match no fear at all; 24 subjects the 17 do not name; recall gaps: power-bills 15, self-driving 13, copyright 7; sponsors' words not yet refused: consumer, government, standards, security, risk, fair",
+  "last_ok": "2026-12-26T06:18:12+00:00"
+ },
+ "review": {
+  "source": "review",
+  "last_run": "2026-12-26T06:18:12+00:00",
+  "ok": 1,
+  "added": 0,
+  "message": "this week's list (2026-W52) is already out",
+  "last_ok": "2026-12-26T06:18:12+00:00"
+ },
+ "candidates": {
+  "source": "candidates",
+  "last_run": "2026-12-26T06:20:23+00:00",
+  "ok": 1,
+  "added": 0,
+  "message": "8 candidates measured, 0 above the lowest fear followed; news still to read for 3; ai-cyberattacks: rate limited; bioweapons: rate limited; ai-in-schools: rate limited",
+  "last_ok": "2026-12-26T06:20:23+00:00"
+ },
+ "texts": {
+  "source": "texts",
+  "last_run": "2026-12-26T21:22:11+00:00",
+  "ok": 1,
+  "added": 0,
+  "message": "107 laws with a summary under 25 words; 85 of them read from their text",
+  "last_ok": "2026-12-26T21:22:11+00:00"
+ }
+}
